@@ -1,0 +1,20 @@
+{%- comment -%}
+  Danh sách dự án từ _data/projects.yml.
+  include.featured=true → chỉ dự án nổi bật.
+{%- endcomment -%}
+{%- if include.featured -%}
+  {%- assign items = site.data.projects | where: "featured", true -%}
+{%- else -%}
+  {%- assign items = site.data.projects | where_exp: "p", "p.description" -%}
+{%- endif -%}
+<ul class="project-list">
+  {%- for p in items %}
+  <li class="project">
+    <h3 class="project-name"><a href="https://github.com/{{ p.repo }}">{{ p.name | escape }}</a></h3>
+    {%- if p.description %}<p class="project-desc">{{ p.description | escape }}</p>{% endif %}
+    {%- if p.tech %}
+    <p class="project-tech">{% for t in p.tech %}<span class="tag">{{ t | escape }}</span>{% endfor %}</p>
+    {%- endif %}
+  </li>
+  {%- endfor %}
+</ul>

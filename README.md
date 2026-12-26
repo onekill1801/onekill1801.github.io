@@ -1,15 +1,34 @@
+# onekill1801.github.io
+
+Trang cá nhân của Trần Chung, build bằng [Jekyll](https://jekyllrb.com/) và host trên GitHub Pages:
+<https://onekill1801.github.io>
+
+## Cập nhật nội dung
+
+| Muốn sửa | File |
+|---|---|
+| Tên, tagline, avatar, menu | `_config.yml` |
+| Danh sách dự án | `_data/projects.yml` (`featured: true` → hiện ở trang chủ) |
+| Trang giới thiệu | `gioi-thieu.md` |
+| Bài viết mới | `_posts/YYYY-MM-DD-ten-bai.md` |
+
+Mẫu bài viết:
+
+```markdown
 ---
-layout: page
-title: Giới thiệu
-permalink: /gioi-thieu/
+title: "Tiêu đề"
+layout: post
 ---
 
-Xin chào — đây là trang **GitHub Pages** gắn với tài khoản GitHub cá nhân [@onekill1801](https://github.com/onekill1801).
+Đoạn mở đầu (hiện ở trang chủ).
 
-Trang được xây dựng bằng [Jekyll](https://jekyllrb.com/) và có thể chỉnh sửa trực tiếp trong kho [`onekill1801.github.io`](https://github.com/onekill1801/onekill1801.github.io). Mỗi lần bạn đẩy thay đổi lên nhánh mặc định, GitHub Pages sẽ build lại site.
 
-### Liên kết nhanh
+Nội dung chính...
+```
 
-- [Hồ sơ GitHub](https://github.com/onekill1801)
-- [Kho mã nguồn site](https://github.com/onekill1801/onekill1801.github.io)
-- [Nguồn cấp RSS](/feed.xml)
+## Chạy ở máy
+
+```bash
+bundle install
+bundle exec jekyll serve
+```

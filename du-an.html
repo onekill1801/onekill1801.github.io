@@ -1,0 +1,20 @@
+---
+title: "Dự án"
+layout: page
+permalink: /du-an/
+---
+
+<p>Một số dự án cá nhân trên GitHub. Danh sách đầy đủ ở
+<a href="https://github.com/{{ site.profile.username }}?tab=repositories">trang repositories</a>.</p>
+
+{% include project-list.html %}
+
+{%- assign others = site.data.projects | where_exp: "p", "p.description == nil" -%}
+{% if others.size > 0 %}
+<h2>Repo khác</h2>
+<ul class="repo-list">
+  {%- for p in others %}
+  <li><a href="https://github.com/{{ p.repo }}">{{ p.name | escape }}</a>{% if p.tech %} <span class="tag">{{ p.tech | join: ", " }}</span>{% endif %}</li>
+  {%- endfor %}
+</ul>
+{% endif %}

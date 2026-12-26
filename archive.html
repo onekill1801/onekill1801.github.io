@@ -1,7 +1,14 @@
 ---
-title: "Lưu trữ"
+title: "Bài viết"
 layout: default
-sitemap: false
+permalink: /archive/
 ---
 
-{% include archive.html %}
+{% if site.posts.size > 0 %}
+  {% include archive.html %}
+{% else %}
+<article>
+  <header><h1>Bài viết</h1></header>
+  <p class="empty">Chưa có bài viết nào.</p>
+</article>
+{% endif %}

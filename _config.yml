@@ -1,6 +1,6 @@
 title: "Trần Chung"
 author: "Trần Chung"
-description: "Trang GitHub Pages cá nhân · @onekill1801"
+description: "Dự án cá nhân, ghi chép và những thứ đang học · @onekill1801"
 url: "https://onekill1801.github.io"
 baseurl: ""
 permalink: pretty
@@ -14,7 +14,7 @@ profile:
   username: "onekill1801"
   github_url: "https://github.com/onekill1801"
   avatar: "https://avatars.githubusercontent.com/u/28950565?v=4"
-  tagline: "Tài khoản GitHub cá nhân — ghi chép và chia sẻ trên GitHub Pages."
+  tagline: "Dự án cá nhân, ghi chép và những thứ đang học — chủ yếu quanh AI agent và hệ thống backend."
 
 # Layout
 
@@ -26,8 +26,10 @@ minimal: true             # use a dark header
 # Menu
 
 navigation:                # accepts {file, title, url, icon, sidebaricon}
-  - {file: "index.html", title: "Trang chủ"}
-  - {file: "README.md", title: "Giới thiệu"}
+  - {file: "index.html", title: "Trang chủ", sidebaricon: home}
+  - {file: "du-an.html", title: "Dự án", sidebaricon: folder-open}
+  - {file: "archive.html", title: "Bài viết", sidebaricon: archive}
+  - {file: "gioi-thieu.md", title: "Giới thiệu", sidebaricon: user}
 
 external:                  # shows a footer with social links - for available icons see fontawesome.com/icons
   - {title: GitHub, icon: github, url: "https://github.com/onekill1801"}
@@ -39,3 +41,9 @@ comments:
 
 plugins:
  - jekyll-feed
+
+exclude:
+ - README.md
+ - UNLICENSE.txt
+ - Gemfile
+ - Gemfile.lock

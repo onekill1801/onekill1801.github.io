@@ -1,17 +1,24 @@
 {%- assign posts = paginator.posts | default: site.posts -%}
 {% include profile.html %}
-{% for post in posts %}
-  <article>
-    {% include meta.html post=post preview=true %}
-    {{ post.excerpt }}
-    <div class="more"><a href="{{ post.url | relative_url }}">Đọc thêm</a></div>
-  </article>
-{% endfor %}
 
-{% if paginator.total_pages > 1 %}
-  <footer>
-    {% if paginator.previous_page %}<a href="{{ paginator.previous_page_path | relative_url }}">« Bài mới hơn</a>{% else %}<span></span>{% endif %}
-    <span>Trang {{ paginator.page }} / {{ paginator.total_pages }}</span>
-    {% if paginator.next_page %}<a href="{{ paginator.next_page_path | relative_url }}">Bài cũ hơn »</a>{% else %}<span></span>{% endif %}
-  </footer>
-{% endif %}
+<section class="home-section" aria-labelledby="h-projects">
+  <h2 id="h-projects">Dự án nổi bật</h2>
+  {% include project-list.html featured=true %}
+  <p class="section-more"><a href="{{ '/du-an/' | relative_url }}">Xem tất cả dự án →</a></p>
+</section>
+
+<section class="home-section" aria-labelledby="h-posts">
+  <h2 id="h-posts">Bài viết mới</h2>
+  {% if posts.size > 0 %}
+    {% for post in posts limit: 5 %}
+      <article>
+        {% include meta.html post=post preview=true %}
+        {{ post.excerpt }}
+        <div class="more"><a href="{{ post.url | relative_url }}">Đọc thêm</a></div>
+      </article>
+    {% endfor %}
+    {% if posts.size > 5 %}<p class="section-more"><a href="{{ '/archive/' | relative_url }}">Tất cả bài viết →</a></p>{% endif %}
+  {% else %}
+    <p class="empty">Chưa có bài viết nào. Ghi chép sẽ được cập nhật tại đây.</p>
+  {% endif %}
+</section>

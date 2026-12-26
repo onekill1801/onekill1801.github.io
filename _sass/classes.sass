@@ -192,3 +192,59 @@ a:hover .icon
     color: #f92672
   .gi
     color: #a6e22e
+
+// ---- Trang chủ / dự án ----
+
+.home-section
+  margin: 0 0 2.25em
+
+.home-section h2
+  font-size: 1.3em
+  margin: 0 0 .9em
+
+.project-list
+  list-style: none
+  padding: 0
+  margin: 0
+  display: grid
+  gap: 1em
+
+@media (min-width: 48em)
+  .project-list
+    grid-template-columns: 1fr 1fr
+
+.project
+  border: 1px solid reduce(18)
+  border-radius: 6px
+  padding: 1em 1.1em
+  margin: 0
+
+.project-name
+  font-size: 1.05em
+  margin: 0 0 .4em
+
+.project-desc
+  margin: 0 0 .6em
+  font-size: .95em
+  opacity: .9
+
+.project-tech
+  margin: 0
+
+.tag
+  display: inline-block
+  font-size: .8em
+  padding: .1em .55em
+  margin: 0 .35em .35em 0
+  border-radius: 1em
+  background: reduce(10)
+
+.section-more
+  margin: 1em 0 0
+
+.empty
+  opacity: .7
+  font-style: italic
+
+.repo-list li
+  margin: .3em 0

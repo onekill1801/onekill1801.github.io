@@ -1,0 +1,61 @@
+# Dự án hiển thị trên trang chủ và trang /du-an/.
+# Mô tả lấy từ README / description của từng repo trên GitHub.
+# featured: true  → hiện trên trang chủ.
+
+- name: PAL-Agent
+  repo: onekill1801/PAL-Agent
+  tech: [Python, Obsidian, LLM]
+  featured: true
+  description: >-
+    Trợ lý AI đào tạo cá nhân hoá (Senior Mentor / System Architect), dùng Obsidian Vault
+    làm bộ nhớ tri thức dạng graph và đưa người học từ Zero đến Hero qua 4 cấp độ theo
+    vòng Socratic Adaptive Learning Loop.
+
+- name: Agent Skill Toolkit
+  repo: onekill1801/Agent-Skill-Toolkit
+  tech: [Python, Claude Code]
+  featured: true
+  description: >-
+    Bộ skill cho Claude Code tự động hoá công việc dev và quản lý task: nhận yêu cầu,
+    lên kế hoạch, code, kiểm thử và giao sản phẩm (MR, review, test, deploy, báo tester).
+
+- name: MQTT → ScyllaDB Bridge (Rust)
+  repo: onekill1801/mqtt-scylla
+  tech: [Rust, MQTT, ScyllaDB]
+  featured: true
+  description: >-
+    Middleware subscribe các topic MQTT và lưu message vào ScyllaDB, phục vụ lưu trữ và
+    phân tích dữ liệu IoT.
+
+- name: MQTT → ScyllaDB Bridge (Go)
+  repo: onekill1801/mqtt-go-scylla
+  tech: [Go, MQTT, ScyllaDB]
+  featured: true
+  description: >-
+    Phiên bản Go của cầu nối MQTT → ScyllaDB.
+
+- name: Lộ trình học AI
+  repo: onekill1801/ai-intern
+  tech: [Python, Machine Learning]
+  description: >-
+    Lộ trình tự học AI theo từng bước, từ nền tảng Python/ML cơ bản đến triển khai thực tế.
+
+- name: SDL Sudoku
+  repo: onekill1801/SDL_Sudoku
+  tech: [C++, SDL]
+  description: >-
+    Game Sudoku viết bằng C++ với thư viện SDL.
+
+# Repo khác: chỉ hiện tên + ngôn ngữ (chưa có mô tả).
+- name: go-crawl
+  repo: onekill1801/go-crawl
+  tech: [Go]
+- name: uwebsocket-demo
+  repo: onekill1801/uwebsocket-demo
+  tech: [Elixir]
+- name: app-ios
+  repo: onekill1801/app-ios
+  tech: [Swift]
+- name: ChessGame
+  repo: onekill1801/ChessGame
+  tech: [Python]
