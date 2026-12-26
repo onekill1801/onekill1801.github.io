@@ -9,12 +9,14 @@ permalink: /du-an/
 
 {% include project-list.html %}
 
-{%- assign others = site.data.projects | where_exp: "p", "p.description == nil" -%}
-{% if others.size > 0 %}
-<h2>Repo khác</h2>
-<ul class="repo-list">
-  {%- for p in others %}
+{%- capture others -%}
+  {%- for p in site.data.projects -%}
+    {%- unless p.description -%}
   <li><a href="https://github.com/{{ p.repo }}">{{ p.name | escape }}</a>{% if p.tech %} <span class="tag">{{ p.tech | join: ", " }}</span>{% endif %}</li>
-  {%- endfor %}
-</ul>
+    {%- endunless -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{% if others != "" %}
+<h2>Repo khác</h2>
+<ul class="repo-list">{{ others }}</ul>
 {% endif %}
