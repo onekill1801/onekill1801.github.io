@@ -1,10 +1,67 @@
 ---
 layout: default
-title: "Trang chủ"
+title: "Home"
+description: "Hi, I'm Chung — a backend lead and system architect in Hanoi who builds distributed systems and AI tools for engineers."
 ---
+{%- assign cv = site.data.cv -%}
+{%- assign l = cv.landing -%}
 
-{% if site.show_excerpts %}
-  {% include home.html %}
-{% else %}
-  {% include archive.html title="Posts" %}
-{% endif %}
+<div class="home wrap">
+  <section class="home-left" aria-labelledby="hello">
+    <div class="avatar" aria-hidden="true">C</div>
+    <h1 id="hello">{{ l.hello }} <span class="wave" aria-hidden="true">👋</span></h1>
+    <p class="hi-intro">{{ l.intro }}</p>
+    <p class="hi-meta">{{ l.about_line }}</p>
+    <div class="cta" id="contact">
+      <a class="btn btn-primary" data-email href="#contact"><span data-email data-email-text>{{ cv.email_user }} [at] {{ cv.email_domain }}</span></a>
+      <button type="button" class="btn btn-soft" data-copy-email hidden>Copy</button>
+    </div>
+    <p class="hi-links">
+      <a href="{{ '/cv/' | relative_url }}">Read my CV →</a>
+      <a href="https://github.com/{{ cv.github }}">GitHub ↗</a>
+    </p>
+  </section>
+
+  <div class="home-right">
+    <section class="panel" id="work" aria-labelledby="doing-title">
+      <h2 id="doing-title">What I do</h2>
+      <ul class="doing">
+        {%- for d in l.doing %}
+        <li>
+          <span class="doing-emoji" aria-hidden="true">{{ d.emoji }}</span>
+          <div><h3>{{ d.title }}</h3><p>{{ d.text }}</p></div>
+        </li>
+        {%- endfor %}
+      </ul>
+    </section>
+
+    <section class="panel" aria-labelledby="made-title">
+      <h2 id="made-title">Things I've made <a class="panel-more" href="{{ '/projects/' | relative_url }}">all projects →</a></h2>
+      <ul class="made">
+        {%- for m in l.made %}
+        <li class="tone-{{ m.tone }}">
+          <a href="https://github.com/{{ m.repo }}">
+            <h3>{{ m.name }} <span aria-hidden="true">↗</span></h3>
+            <p>{{ m.text }}</p>
+            <span class="made-tag">{{ m.tag }}</span>
+          </a>
+        </li>
+        {%- endfor %}
+      </ul>
+    </section>
+
+    <section class="panel" aria-labelledby="journey-title">
+      <h2 id="journey-title">Where I've been</h2>
+      <ol class="journey" aria-label="Career timeline, newest first">
+        {%- for j in l.journey %}
+        <li{% if forloop.first %} class="is-now" aria-current="step"{% endif %} title="{{ j.what }}">
+          <span class="j-years">{{ j.years }}</span>
+          <strong>{{ j.place }}</strong>
+          <span class="j-role">{{ j.role }}</span>
+        </li>
+        {%- endfor %}
+      </ol>
+      <p class="extras">{{ l.extras }}</p>
+    </section>
+  </div>
+</div>

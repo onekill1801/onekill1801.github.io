@@ -1,0 +1,142 @@
+# Single source for the landing page (/) and the CV page (/cv/).
+# Internal FPT IS product names are intentionally generalised.
+# No phone number on the public site.
+
+name: "Tran Van Chung"
+role: "Lead Backend Engineer & System Architect"
+location: "Hanoi, Vietnam"
+email_user: "chungtvuet"
+email_domain: "gmail.com"
+github: "onekill1801"
+
+headline: >-
+  I design distributed backend systems and lead the teams that take them to production.
+summary: >-
+  Lead Backend Engineer & System Architect with 8 years in distributed systems across
+  enterprise SaaS, fintech and telecom. Architect and principal engineer for a multi-product
+  platform group at FPT IS: founded several of the group's core services, owns their domain
+  models and production release gates, and authored the architecture references the team
+  develops against.
+
+stats:
+  - {value: "8", label: "years in backend"}
+  - {value: "10", label: "engineers led"}
+  - {value: "4", label: "product lines"}
+
+stack_line: "Java · Spring Boot · Kafka · ScyllaDB/Cassandra · PostgreSQL · Elasticsearch · Redis · Kubernetes · Python"
+
+expertise:
+  - {area: "Architecture", items: "Microservices · Event-driven architecture · Domain modelling (JDL/DDD) · Service boundaries · High-concurrency & low-latency · Trade-off analysis · Architecture documentation"}
+  - {area: "Backend", items: "Java (Spring Boot, JHipster, multithreading) · Python · REST · WebSocket"}
+  - {area: "Data", items: "PostgreSQL · MySQL · Oracle · ScyllaDB / Cassandra (3-node production cluster) · MongoDB · Redis · Elasticsearch · Liquibase · Vitess"}
+  - {area: "Platform", items: "Apache Kafka · Debezium/CDC · Docker · Kubernetes · Jenkins CI/CD · Apache Superset"}
+  - {area: "AI engineering", items: "Agent orchestration · Context engineering over large codebases (CodeGraph) · Grounding pipelines"}
+  - {area: "Leadership", items: "Architecture review · Release gatekeeping · Capacity planning · Contractor-to-permanent progression · Mentoring · Agile/Scrum"}
+
+# ---- Experience (CV page) ----
+experience:
+  - company: "FPT Information System (FPT IS)"
+    role: "Lead Backend Engineer / System Architect"
+    period: "04/2023 – Present"
+    short: "Architect and principal engineer for a multi-product platform group; leads 10 engineers over four product lines."
+    summary: >-
+      Architect and principal engineer for a platform group spanning enterprise task management,
+      file sync, real-time collaboration, notifications, analytics and operations intelligence.
+      Own the production release gate across the group's repositories.
+    projects:
+      - {name: "Notification platform v3", role: "re-architecture lead", note: "in flight", text: "Hot/cold storage separation with backfilled previews, durable versioned cursors that survive distributed-lock lease expiry, race-safe read-state invalidation, content offload/compression and a binlog write budget. Multi-round design review with a tracked decision log."}
+      - {name: "Enterprise file-sync platform", role: "principal engineer", note: "3-year lifecycle · ~10 services", text: "Drive-like synchronisation: Kafka ingestion worker, Cassandra metadata tier, S3-API object storage, Elasticsearch search, thumbnailing, gateway and registry. Present from the first month; authored its architecture reference, including documented technical debt with a migration path."}
+      - {name: "Enterprise task platform", role: "principal engineer", note: "flagship product · 3 years", text: "Primary engineer on the group's flagship product. Owned Elasticsearch-backed search, custom fields, approval rules and the notification path while five engineers delivered features alongside."}
+      - {name: "Real-time co-editing & omnichannel chat", role: "founder & architect", note: "8 services", text: "Founded a WOPI co-editing service on the LibreOffice/Collabora core. Designed an 8-service chat platform on a 3-node rack-aware ScyllaDB cluster, integrated with Facebook Page and WhatsApp."}
+      - {name: "Operations-intelligence platform", role: "designed, delegated, gated", note: "9 services", text: "Defined the domain model (metric definitions, rules, alerting, job executor/planner); the team implemented against it while I owned design review and production promotion."}
+      - {name: "Analytics & BI", role: "re-architecture", note: "Superset fork", text: "Re-architected the analytics stack: PostgreSQL tuning, report domain model and release path, on a customised Apache Superset fork."}
+  - company: "VPBank Securities (VPBankS)"
+    role: "Senior Java Backend Developer"
+    period: "02/2022 – 04/2023"
+    short: "Low-latency market data over WebSocket; Kafka-based notification platform."
+    bullets:
+      - "Low-latency market data engine — real-time stock price streaming over WebSocket and multithreaded crawling; optimised candlestick and indicator APIs (MongoDB, Redis) for TradingView integration."
+      - "Enterprise notification platform — event-driven microservice (Kafka, JWT) with personalised routing, retry policies and templating across SMS, Email and Firebase in-app."
+  - company: "Viettel Solutions"
+    role: "Java Fullstack Developer"
+    period: "06/2020 – 01/2022"
+    short: "Omnichannel contact center deployed to 10 production instances across 9 markets."
+    bullets:
+      - "Omnichannel contact center — core microservices, WebSocket messaging and a WebRTC/VoIP webphone (Angular 7) integrated with Messenger and WhatsApp. Deployed to 10 production instances across 9 international markets and government systems."
+  - company: "VNPT Information Technology"
+    role: "Java Developer / Security Engineer"
+    period: "04/2019 – 04/2020"
+    short: "Java/Spring backend modules; enterprise application security."
+    bullets:
+      - "Backend modules in Java/Spring; foundational enterprise application security and SDLC practice."
+  - company: "NTT Data Vietnam"
+    role: "Java Developer"
+    period: "10/2018 – 03/2019"
+    short: "Java/Spring on enterprise delivery projects."
+    bullets:
+      - "Backend development in Java/Spring on enterprise delivery projects."
+
+open_source:
+  - name: "Agent-Skill-Toolkit"
+    repo: "onekill1801/Agent-Skill-Toolkit"
+    meta: "Creator & lead architect · sole author · 13 skills · ~64k LOC Python · 1,000+ tests · 257 commits"
+    bullets:
+      - "Pipeline with mechanical gates — Plan → Implement → Test → Deliver; a codebase-grounding gate blocks the implement stage when a plan cannot be anchored to the repository."
+      - "CodeGraph context layer — maps a diff to touched methods, outside callers and affected tests; index-freshness checks with grep fallback, every answer labelled with its source. Index seeding: ~70 s → 0.6 s worktree preparation on an unchanged commit."
+      - "Automated merge-request review with a queue across 17 projects, plus an architecture-documentation generator."
+  - name: "PAL-Agent"
+    repo: "onekill1801/PAL-Agent"
+    meta: "Sole author · Python · Obsidian vault as model-independent memory · 17 curricula"
+    bullets:
+      - "Adaptive learning system that keeps learner state in a version-controlled graph of Markdown notes, not inside a model or chat session."
+      - "Generates level-tuned challenges, grades code in a sandbox, writes progress through one audited path; a graph-health gate runs in CI and pre-commit."
+      - "Four interchangeable LLM backends behind one schema-validated interface."
+
+awards:
+  - {year: "2024", title: "Employee of the Year", org: "FPT Information System — divisional year-end award"}
+  - {year: "2023", title: "Outstanding Employee", org: "FPT Information System — business-unit award"}
+
+education:
+  - {school: "VNU University of Engineering and Technology (UET)", degree: "Bachelor of Information Technology", period: "2016 – 2020"}
+
+# ---- Friendly landing page (/) ----
+landing:
+  hello: "Hi, I'm Chung."
+  intro: >-
+    I build the backend systems that many products quietly depend on — and lately, AI tools
+    that make an engineer's day a little easier.
+  about_line: "Backend lead & system architect · Hanoi · 8 years in"
+  doing:
+    - emoji: "🧩"
+      title: "Design systems that hold up"
+      text: "I shape how services talk to each other, where the data lives, and what happens when things go wrong."
+    - emoji: "🤝"
+      title: "Help teams ship"
+      text: "I lead a group of 10 engineers across four products — reviewing designs and deciding when something is ready for production."
+    - emoji: "🤖"
+      title: "Build AI tools for engineers"
+      text: "On the side I make agent tooling that plans, codes and tests against real codebases, plus a learning mentor that remembers what you know."
+  made:
+    - name: "Agent-Skill-Toolkit"
+      repo: "onekill1801/Agent-Skill-Toolkit"
+      tone: "mint"
+      text: "Claude Code skills that take a task from plan to merge request — with gates that stop guessing."
+      tag: "Python · AI agents"
+    - name: "PAL-Agent"
+      repo: "onekill1801/PAL-Agent"
+      tone: "peach"
+      text: "A learning mentor that keeps your progress in an Obsidian notes graph, not inside a chat."
+      tag: "Python · LLM"
+    - name: "MQTT → ScyllaDB bridge"
+      repo: "onekill1801/mqtt-scylla"
+      tone: "lilac"
+      text: "A small middleware that moves IoT messages from MQTT into ScyllaDB — written in Rust and Go."
+      tag: "Rust · Go"
+  journey:
+    - {years: "2023 – now", place: "FPT IS", role: "Lead Backend Engineer / System Architect", what: "Platform group across four products"}
+    - {years: "2022 – 2023", place: "VPBank Securities", role: "Senior Java Backend Developer", what: "Real-time market data & notifications"}
+    - {years: "2020 – 2022", place: "Viettel Solutions", role: "Java Fullstack Developer", what: "Omnichannel contact center"}
+    - {years: "2019 – 2020", place: "VNPT IT", role: "Java Developer / Security Engineer", what: "Java & application security"}
+    - {years: "2018 – 2019", place: "NTT Data Vietnam", role: "Java Developer", what: "Where it started"}
+  extras: "UET graduate (2020) · Employee of the Year 2024 at FPT IS"
+  contact: "Want to talk architecture, backend or AI tooling? I'm always happy to chat."

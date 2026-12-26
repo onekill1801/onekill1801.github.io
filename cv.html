@@ -1,0 +1,107 @@
+---
+layout: default
+title: "CV"
+permalink: /cv/
+description: "CV of Tran Van Chung — Lead Backend Engineer & System Architect. Distributed systems, event-driven architecture, technical leadership."
+---
+{%- assign cv = site.data.cv -%}
+<div class="wrap cv">
+  <div class="cv-toolbar no-print">
+    <nav class="cv-jump" aria-label="CV sections">
+      <a href="#expertise">Expertise</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#awards">Awards &amp; education</a>
+    </nav>
+    <button type="button" class="btn btn-primary" data-print hidden>Print / Save as PDF</button>
+  </div>
+
+  <section class="cv-card cv-intro" aria-labelledby="cv-name">
+    <header class="cv-head">
+      <div>
+        <h1 id="cv-name">{{ cv.name }}</h1>
+        <p class="cv-role">{{ cv.role }}</p>
+      </div>
+      <p class="cv-contact">
+        {{ cv.location }}<br>
+        <a data-email href="{{ '/#contact' | relative_url }}"><span data-email data-email-text>{{ cv.email_user }} [at] {{ cv.email_domain }}</span></a><br>
+        <a href="https://github.com/{{ cv.github }}">github.com/{{ cv.github }}</a>
+      </p>
+    </header>
+    <p class="cv-summary">{{ cv.summary }}</p>
+    <ul class="stats stats-cv">
+      {%- for s in cv.stats %}<li><strong>{{ s.value }}</strong><span>{{ s.label }}</span></li>{% endfor %}
+    </ul>
+  </section>
+
+  <section class="cv-card" id="expertise" aria-labelledby="h-expertise">
+    <h2 id="h-expertise">Expertise</h2>
+    <dl class="cv-expertise">
+      {%- for x in cv.expertise %}
+      <dt>{{ x.area }}</dt><dd>{{ x.items }}</dd>
+      {%- endfor %}
+    </dl>
+  </section>
+
+  <section class="cv-card" id="experience" aria-labelledby="h-experience">
+    <h2 id="h-experience">Experience</h2>
+    <ol class="cv-jobs">
+      {%- for e in cv.experience %}
+      <li class="cv-job{% if forloop.first %} is-now{% endif %}">
+        <div class="cv-job-head">
+          <h3>{{ e.company }}</h3>
+          <span class="cv-period">{{ e.period }}</span>
+        </div>
+        <p class="cv-job-role">{{ e.role }}</p>
+        {%- if e.summary %}<p>{{ e.summary }}</p>{% endif %}
+        {%- if e.projects %}
+        <div class="cv-projects">
+          {%- for p in e.projects %}
+          <div class="cv-project">
+            <p class="cv-project-head"><strong>{{ p.name }}</strong><span class="cv-project-note">{{ p.note }}</span></p>
+            <p class="cv-project-role">{{ p.role }}</p>
+            <p>{{ p.text }}</p>
+          </div>
+          {%- endfor %}
+        </div>
+        {%- endif %}
+        {%- if e.bullets %}
+        <ul>{% for b in e.bullets %}<li>{{ b }}</li>{% endfor %}</ul>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ol>
+  </section>
+
+  <section class="cv-card" id="projects" aria-labelledby="h-projects">
+    <h2 id="h-projects">Selected projects</h2>
+    <div class="cv-oss">
+      {%- for o in cv.open_source %}
+      <article class="cv-project">
+        <p class="cv-project-head"><strong><a href="https://github.com/{{ o.repo }}">{{ o.name }}</a></strong></p>
+        <p class="cv-meta">{{ o.meta }}</p>
+        <ul>{% for b in o.bullets %}<li>{{ b }}</li>{% endfor %}</ul>
+      </article>
+      {%- endfor %}
+    </div>
+  </section>
+
+  <div class="cv-pair" id="awards">
+    <section class="cv-card" aria-labelledby="h-awards">
+      <h2 id="h-awards">Awards</h2>
+      <dl class="cv-awards">
+        {%- for a in cv.awards %}<dt>{{ a.year }}</dt><dd><strong>{{ a.title }}</strong><br><span>{{ a.org }}</span></dd>{% endfor %}
+      </dl>
+    </section>
+    <section class="cv-card" aria-labelledby="h-education">
+      <h2 id="h-education">Education</h2>
+      {%- for ed in cv.education %}
+      <div class="cv-job-head">
+        <h3>{{ ed.school }}</h3>
+      </div>
+      <p class="cv-job-role">{{ ed.degree }}</p>
+      <p class="cv-period">{{ ed.period }}</p>
+      {%- endfor %}
+    </section>
+  </div>
+</div>

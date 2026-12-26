@@ -1,44 +1,109 @@
 <!DOCTYPE html>
 <html lang="{{ page.lang | default: site.lang | default: "en" }}">
-<title>{% if page.title %}{{ page.title | escape }} | {% endif %}{{ site.title | escape }}</title>
-<meta charset="{{ site.encoding }}">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="author" content="{{ page.author | default: site.author | escape }}">
-<meta name="generator" content="Jekyll v{{ jekyll.version }}">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fffcf6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">
+<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+{%- assign page_title = page.title | default: site.title -%}
+{%- if page.url == "/" -%}{%- assign full_title = site.title | append: " — " | append: site.data.cv.role -%}{%- else -%}{%- assign full_title = page_title | append: " | " | append: site.title -%}{%- endif -%}
+{%- assign desc = page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 -%}
+<title>{{ full_title | escape }}</title>
+<meta name="description" content="{{ desc | escape }}">
+<meta name="author" content="{{ site.author | escape }}">
 <link rel="canonical" href="{{ page.url | absolute_url }}">
-{% if site.show_frame %}
-<link rel="stylesheet" href="{{ "/assets/css/frame.css" | relative_url }}">
-{% else %}
-<link rel="stylesheet" href="{{ "/assets/css/index.css" | relative_url }}">
-{% endif %}
-{% if site.plugins contains "jekyll-feed" %}<link rel="alternate" href="{{ site.feed.path | default: "/feed.xml" | relative_url }}" type="application/atom+xml" title="{{ site.title }}">{% endif %}
+<meta property="og:type" content="{% if page.layout == 'post' %}article{% else %}profile{% endif %}">
+<meta property="og:title" content="{{ full_title | escape }}">
+<meta property="og:description" content="{{ desc | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta property="og:image" content="{{ site.og_image | default: site.profile.avatar }}">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="{{ "/assets/css/site.css" | relative_url }}">
+{% if site.plugins contains "jekyll-feed" %}<link rel="alternate" href="{{ "/feed.xml" | relative_url }}" type="application/atom+xml" title="{{ site.title }}">{% endif %}
 {% if page.mathjax or site.mathjax %}
 <link rel="stylesheet" href="{{ "/assets/katex/katex.min.css" | relative_url }}">
 <script defer src="{{ "/assets/katex/katex.min.js" | relative_url }}"></script>
 <script defer src="{{ "/assets/katex/contrib/auto-render.min.js" | relative_url }}" onload="renderMathInElement(document.body)"></script>
 {% endif %}
-{% if site.comments.disqus_shortname and page.layout == "post" %}<script src="//{{ site.comments.disqus_shortname }}.disqus.com/embed.js" async></script>{% endif %}
-{% if site.comments.isso_domain and page.layout == "post" %}<script data-isso="http://{{ site.comments.isso_domain }}" src="//{{ site.comments.isso_domain }}/js/embed.min.js"></script>{% endif %}
-{% if site.show_sidebar or site.sidebar %}{% include sidebar.html %}{% endif %}
-
-{% if site.navigation %}
-  {% assign pages = site.navigation %}
-{% else %}
-  {% assign pages = site.pages | where_exp: "item", "item.title and item.sitemap != false" | sort: "order" %}
+{% if page.url == "/" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": {{ site.data.cv.name | jsonify }},
+  "jobTitle": {{ site.data.cv.role | jsonify }},
+  "address": {"@type": "PostalAddress", "addressLocality": "Hanoi", "addressCountry": "VN"},
+  "alumniOf": {{ site.data.cv.education[0].school | jsonify }},
+  "url": {{ site.url | jsonify }},
+  "sameAs": ["https://github.com/{{ site.data.cv.github }}"]
+}
+</script>
 {% endif %}
+</head>
+<body class="{% if page.url == '/' %}is-home{% endif %} layout-{{ page.layout | default: 'default' }}">
 
-<header>
-  <a href="{{ "/" | relative_url }}" class="title">{{ site.title | escape }}</a>
-  {% include menu.html menu=pages %}
+<header class="site-header">
+  <div class="wrap">
+    <a href="{{ "/" | relative_url }}" class="brand">Chung</a>
+    <nav class="site-nav" aria-label="Main">
+      {%- for item in site.navigation -%}
+        <a href="{{ item.url | relative_url }}"{% if item.url == page.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
+      {%- endfor -%}
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode" title="Toggle dark mode" hidden><span class="i-moon" aria-hidden="true">☾</span><span class="i-sun" aria-hidden="true">☀</span></button>
+    </nav>
+  </div>
 </header>
 
+<main id="main">
 {{ content }}
+</main>
 
-{% if site.external %}
-<footer>
-  <div>{{ site.description | default: site.title }}</div>
-  {% include menu.html menu=site.external %}
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© {{ site.time | date: "%Y" }} {{ site.data.cv.name | escape }}</span>
+    <nav aria-label="Elsewhere">
+      <a href="https://github.com/{{ site.data.cv.github }}">GitHub</a>
+      <a href="{{ "/feed.xml" | relative_url }}">RSS</a>
+    </nav>
+  </div>
 </footer>
-{% endif %}
 
+<script>
+(function () {
+  var u = {{ site.data.cv.email_user | jsonify }}, d = {{ site.data.cv.email_domain | jsonify }};
+  var addr = u + "@" + d;
+  document.querySelectorAll("[data-email]").forEach(function (el) {
+    if (el.tagName === "A") { el.href = "mailto:" + addr; }
+    if (el.hasAttribute("data-email-text")) { el.textContent = addr; }
+  });
+  document.querySelectorAll("[data-copy-email]").forEach(function (btn) {
+    btn.hidden = false;
+    btn.addEventListener("click", function () {
+      var done = function () { var t = btn.textContent; btn.textContent = "Copied"; setTimeout(function () { btn.textContent = t; }, 1500); };
+      if (navigator.clipboard) { navigator.clipboard.writeText(addr).then(done); } else { window.prompt("Email", addr); }
+    });
+  });
+  var root = document.documentElement, mq = window.matchMedia("(prefers-color-scheme: dark)");
+  var isDark = function () { var t = root.getAttribute("data-theme"); return t ? t === "dark" : mq.matches; };
+  document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
+    btn.hidden = false;
+    var sync = function () { btn.setAttribute("aria-pressed", isDark() ? "true" : "false"); };
+    sync();
+    btn.addEventListener("click", function () {
+      var next = isDark() ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try { localStorage.setItem("theme", next); } catch (e) {}
+      sync();
+    });
+    if (mq.addEventListener) { mq.addEventListener("change", sync); }
+  });
+  document.querySelectorAll("[data-print]").forEach(function (btn) {
+    btn.hidden = false;
+    btn.addEventListener("click", function () { window.print(); });
+  });
+})();
+</script>
+</body>
 </html>

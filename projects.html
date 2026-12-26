@@ -1,11 +1,12 @@
 ---
-title: "Dự án"
+title: "Projects"
 layout: page
-permalink: /du-an/
+permalink: /projects/
+description: "Personal and open-source projects by Tran Van Chung."
 ---
 
-<p>Một số dự án cá nhân trên GitHub. Danh sách đầy đủ ở
-<a href="https://github.com/{{ site.profile.username }}?tab=repositories">trang repositories</a>.</p>
+<p class="lead">Personal and open-source work on GitHub. The full list is on
+<a href="https://github.com/{{ site.data.cv.github }}?tab=repositories">my repositories page</a>.</p>
 
 {% include project-list.html %}
 
@@ -17,6 +18,6 @@ permalink: /du-an/
   {%- endfor -%}
 {%- endcapture -%}
 {% if others != "" %}
-<h2>Repo khác</h2>
+<h2>Other repositories</h2>
 <ul class="repo-list">{{ others }}</ul>
 {% endif %}

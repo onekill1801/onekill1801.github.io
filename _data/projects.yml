@@ -1,52 +1,45 @@
-# Dự án hiển thị trên trang chủ và trang /du-an/.
-# Mô tả lấy từ README / description của từng repo trên GitHub.
-# featured: true  → hiện trên trang chủ.
+# Projects page (/projects/). Descriptions come from each repo's README / description.
+# Entries without description are listed under "Other repositories".
+
+- name: Agent-Skill-Toolkit
+  repo: onekill1801/Agent-Skill-Toolkit
+  tech: [Python, Claude Code]
+  description: >-
+    Claude Code skills that automate development and task work: take a request, plan, implement,
+    test and deliver (merge requests, review, test, deploy, tester notification).
 
 - name: PAL-Agent
   repo: onekill1801/PAL-Agent
   tech: [Python, Obsidian, LLM]
-  featured: true
   description: >-
-    Trợ lý AI đào tạo cá nhân hoá (Senior Mentor / System Architect), dùng Obsidian Vault
-    làm bộ nhớ tri thức dạng graph và đưa người học từ Zero đến Hero qua 4 cấp độ theo
-    vòng Socratic Adaptive Learning Loop.
-
-- name: Agent Skill Toolkit
-  repo: onekill1801/Agent-Skill-Toolkit
-  tech: [Python, Claude Code]
-  featured: true
-  description: >-
-    Bộ skill cho Claude Code tự động hoá công việc dev và quản lý task: nhận yêu cầu,
-    lên kế hoạch, code, kiểm thử và giao sản phẩm (MR, review, test, deploy, báo tester).
+    Adaptive learning mentor that uses an Obsidian vault as a graph-shaped knowledge memory and
+    takes learners from zero to hero across four levels with a Socratic adaptive learning loop.
 
 - name: MQTT → ScyllaDB Bridge (Rust)
   repo: onekill1801/mqtt-scylla
   tech: [Rust, MQTT, ScyllaDB]
-  featured: true
   description: >-
-    Middleware subscribe các topic MQTT và lưu message vào ScyllaDB, phục vụ lưu trữ và
-    phân tích dữ liệu IoT.
+    Middleware that subscribes to MQTT topics and stores messages in ScyllaDB for IoT data
+    persistence and analysis.
 
 - name: MQTT → ScyllaDB Bridge (Go)
   repo: onekill1801/mqtt-go-scylla
   tech: [Go, MQTT, ScyllaDB]
-  featured: true
   description: >-
-    Phiên bản Go của cầu nối MQTT → ScyllaDB.
+    Go version of the MQTT → ScyllaDB bridge.
 
-- name: Lộ trình học AI
+- name: AI learning roadmap
   repo: onekill1801/ai-intern
   tech: [Python, Machine Learning]
   description: >-
-    Lộ trình tự học AI theo từng bước, từ nền tảng Python/ML cơ bản đến triển khai thực tế.
+    Step-by-step self-study roadmap for AI, from Python/ML fundamentals to production deployment.
 
 - name: SDL Sudoku
   repo: onekill1801/SDL_Sudoku
   tech: [C++, SDL]
   description: >-
-    Game Sudoku viết bằng C++ với thư viện SDL.
+    Sudoku game written in C++ with the SDL library.
 
-# Repo khác: chỉ hiện tên + ngôn ngữ (chưa có mô tả).
 - name: go-crawl
   repo: onekill1801/go-crawl
   tech: [Go]

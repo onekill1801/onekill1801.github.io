@@ -1,39 +1,24 @@
-title: "Trần Chung"
-author: "Trần Chung"
-description: "Dự án cá nhân, ghi chép và những thứ đang học · @onekill1801"
+title: "Tran Van Chung"
+author: "Tran Van Chung"
+description: "Tran Van Chung — Lead Backend Engineer & System Architect in Hanoi. Distributed systems, event-driven architecture and technical leadership."
 url: "https://onekill1801.github.io"
 baseurl: ""
 permalink: pretty
-lang: "vi"
+lang: "en"
 excerpt_separator: "\n\n\n"
-date_format: "%d/%m/%Y"
+date_format: "%d %b %Y"
 
-# Hồ sơ hiển thị trên trang chủ (đồng bộ với github.com/onekill1801)
+# Profile / CV content lives in _data/cv.yml
 profile:
-  name: "Trần Chung"
-  username: "onekill1801"
-  github_url: "https://github.com/onekill1801"
   avatar: "https://avatars.githubusercontent.com/u/28950565?v=4"
-  tagline: "Dự án cá nhân, ghi chép và những thứ đang học — chủ yếu quanh AI agent và hệ thống backend."
-
-# Layout
-
-show_excerpts: true        # show article excerpts on the home page
-show_frame: true           # adds a gray frame to the site
-show_sidebar: true        # show a sidebar instead of the usual header
-minimal: true             # use a dark header
 
 # Menu
 
-navigation:                # accepts {file, title, url, icon, sidebaricon}
-  - {file: "index.html", title: "Trang chủ", sidebaricon: home}
-  - {file: "du-an.html", title: "Dự án", sidebaricon: folder-open}
-  - {file: "archive.html", title: "Bài viết", sidebaricon: archive}
-  - {file: "gioi-thieu.md", title: "Giới thiệu", sidebaricon: user}
-
-external:                  # shows a footer with social links - for available icons see fontawesome.com/icons
-  - {title: GitHub, icon: github, url: "https://github.com/onekill1801"}
-  - {title: RSS, icon: rss, url: "/feed.xml"}
+navigation:
+  - {title: "Projects", url: "/projects/"}
+  - {title: "Writing", url: "/writing/"}
+  - {title: "CV", url: "/cv/"}
+  - {title: "Say hi", url: "/#contact"}
 
 comments:
 #  disqus_shortname: ""    # see https://disqus.com/
