@@ -4,9 +4,48 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#fffcf6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#16151a" media="(prefers-color-scheme: dark)">
-<script>try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);}catch(e){}</script>
+<meta name="theme-color" content="#fffcf6">
+<script>
+/* Theme: light 06:00–18:00, dark otherwise (visitor's local time).
+   A manual toggle overrides it only until the next switch time. Without JS the OS setting applies. */
+(function () {
+  var DAY = 6, NIGHT = 18, KEY = "theme-override";
+  function auto(d) { var h = d.getHours(); return h >= DAY && h < NIGHT ? "light" : "dark"; }
+  function nextSwitch(d) {
+    var n = new Date(d.getTime()), h = d.getHours();
+    if (h < DAY) n.setHours(DAY, 0, 0, 0);
+    else if (h < NIGHT) n.setHours(NIGHT, 0, 0, 0);
+    else { n.setDate(n.getDate() + 1); n.setHours(DAY, 0, 0, 0); }
+    return n.getTime();
+  }
+  function current() {
+    var now = new Date();
+    try {
+      localStorage.removeItem("theme");
+      var o = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (o && (o.theme === "light" || o.theme === "dark") && o.until > now.getTime()) return o.theme;
+      localStorage.removeItem(KEY);
+    } catch (e) {}
+    return auto(now);
+  }
+  function apply() {
+    var t = current();
+    document.documentElement.setAttribute("data-theme", t);
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m) m.setAttribute("content", t === "dark" ? "#16151a" : "#fffcf6");
+    return t;
+  }
+  window.__theme = {
+    apply: apply,
+    set: function (t) {
+      try { localStorage.setItem(KEY, JSON.stringify({ theme: t, until: nextSwitch(new Date()) })); } catch (e) {}
+      return apply();
+    },
+    msToNext: function () { return nextSwitch(new Date()) - Date.now(); }
+  };
+  apply();
+})();
+</script>
 {%- assign page_title = page.title | default: site.title -%}
 {%- if page.url == "/" -%}{%- assign full_title = site.title | append: " — " | append: site.data.cv.role -%}{%- else -%}{%- assign full_title = page_title | append: " | " | append: site.title -%}{%- endif -%}
 {%- assign desc = page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 160 -%}
@@ -85,20 +124,18 @@
       if (navigator.clipboard) { navigator.clipboard.writeText(addr).then(done); } else { window.prompt("Email", addr); }
     });
   });
-  var root = document.documentElement, mq = window.matchMedia("(prefers-color-scheme: dark)");
-  var isDark = function () { var t = root.getAttribute("data-theme"); return t ? t === "dark" : mq.matches; };
-  document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
+  var root = document.documentElement, T = window.__theme;
+  var isDark = function () { return root.getAttribute("data-theme") === "dark"; };
+  var toggles = document.querySelectorAll("[data-theme-toggle]");
+  var sync = function () { toggles.forEach(function (b) { b.setAttribute("aria-pressed", isDark() ? "true" : "false"); }); };
+  toggles.forEach(function (btn) {
     btn.hidden = false;
-    var sync = function () { btn.setAttribute("aria-pressed", isDark() ? "true" : "false"); };
-    sync();
-    btn.addEventListener("click", function () {
-      var next = isDark() ? "light" : "dark";
-      root.setAttribute("data-theme", next);
-      try { localStorage.setItem("theme", next); } catch (e) {}
-      sync();
-    });
-    if (mq.addEventListener) { mq.addEventListener("change", sync); }
+    btn.addEventListener("click", function () { T.set(isDark() ? "light" : "dark"); sync(); });
   });
+  sync();
+  // Re-check at the next 06:00/18:00 boundary and when the tab becomes visible again (e.g. after sleep).
+  (function schedule() { setTimeout(function () { T.apply(); sync(); schedule(); }, Math.min(T.msToNext() + 1000, 2147483000)); })();
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) { T.apply(); sync(); } });
   document.querySelectorAll("[data-print]").forEach(function (btn) {
     btn.hidden = false;
     btn.addEventListener("click", function () { window.print(); });
